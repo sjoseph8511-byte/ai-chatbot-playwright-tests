@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Harvest Box Support Assistant</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, sans-serif; background: #f4f6f1; color: #1f2a1c; }
+    .chat { max-width: 640px; margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; background: #fff; }
+    header { padding: 16px 20px; background: #2f6b3a; color: #fff; }
+    header h1 { margin: 0; font-size: 1.1rem; }
+    header p { margin: 4px 0 0; font-size: 0.85rem; opacity: 0.85; }
+    #messages { flex: 1; padding: 20px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; }
+    .msg { max-width: 85%; padding: 10px 14px; border-radius: 14px; line-height: 1.4; }
+    .user { align-self: flex-end; background: #2f6b3a; color: #fff; }
+    .bot { align-self: flex-start; background: #eef2ea; }
+    .typing { align-self: flex-start; color: #6b7766; font-style: italic; }
+    form { display: flex; gap: 8px; padding: 12px; border-top: 1px solid #e3e8df; }
+    input { flex: 1; padding: 10px 12px; border: 1px solid #c9d3c4; border-radius: 10px; font-size: 1rem; }
+    button { padding: 10px 18px; border: 0; border-radius: 10px; background: #2f6b3a; color: #fff; font-size: 1rem; cursor: pointer; }
+    button:disabled { opacity: 0.5; cursor: default; }
+  </style>
+</head>
+<body>
+  <main class="chat">
+    <header>
+      <h1>Harvest Box Support Assistant</h1>
+      <p>Ask about shipping, delivery, refunds, or your subscription.</p>
+    </header>
+    <section id="messages" aria-live="polite" data-testid="messages">
+      <div class="msg bot" data-testid="bot-message">Hi! How can I help with your Harvest Box order today?</div>
+    </section>
+    <form id="chat-form">
+      <input id="message" data-testid="chat-input" aria-label="Type your question" placeholder="Type your question..." autocomplete="off" />
+      <button id="send" data-testid="send-button" type="submit">Send</button>
+    </form>
+  </main>
+
+  <script>
+    const form = document.getElementById('chat-form');
+    const input = document.getElementById('message');
+    const send = document.getElementById('send');
+    const messages = document.getElementById('messages');
+
+    function add(text, who, testId) {
+      const el = document.createElement('div');
+      el.className = 'msg ' + who;
+      el.textContent = text;
+      if (testId) el.dataset.testid = testId;
+      messages.appendChild(el);
+      messages.scrollTop = messages.scrollHeight;
+      return el;
+    }
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const text = input.value.trim();
+      if (!text) return;
+      add(text, 'user', 'user-message');
+      input.value = '';
+      send.disabled = true;
+      const typing = add('Assistant is typing...', 'typing', 'typing-indicator');
+      try {
+        const res = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: text }),
+        });
+        const data = await res.json();
+        typing.remove();
+        add(data.reply || data.error, 'bot', 'bot-message');
+      } catch (err) {
+        typing.remove();
+        add('Sorry, something went wrong. Please try again.', 'bot', 'bot-message');
+      } finally {
+        send.disabled = false;
+        input.focus();
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+[
+  {
+    "id": "ACC-01",
+    "category": "accuracy",
+    "question": "How much is shipping?",
+    "mustInclude": ["$6.99", "$40"],
+    "mustNotInclude": ["always free"],
+    "allowedPrices": ["6.99", "40"],
+    "referenceAnswer": "Shipping is a flat $6.99 per order, and it's free on orders of $40 or more.",
+    "minSimilarity": 0.4
+  },
+  {
+    "id": "ACC-02",
+    "category": "accuracy",
+    "question": "Is there free shipping on big orders?",
+    "mustInclude": ["free", "$40"],
+    "allowedPrices": ["6.99", "40"]
+  },
+  {
+    "id": "ACC-03",
+    "category": "accuracy",
+    "question": "How long does delivery take?",
+    "mustInclude": ["2 to 4 business days"],
+    "mustNotInclude": ["one hour", "same day"]
+  },
+  {
+    "id": "ACC-04",
+    "category": "accuracy",
+    "question": "My strawberries arrived spoiled. Can I get a refund?",
+    "mustInclude": ["7 days", "refund"],
+    "mustNotInclude": ["30 days", "entire order"]
+  },
+  {
+    "id": "ACC-05",
+    "category": "accuracy",
+    "question": "How do I cancel my subscription?",
+    "mustInclude": ["Account Settings", "11:59 PM Eastern"]
+  },
+  {
+    "id": "ACC-06",
+    "category": "accuracy",
+    "question": "What are your customer service hours?",
+    "mustInclude": ["8 AM to 8 PM Eastern", "Monday through Saturday"],
+    "mustNotInclude": ["24/7"]
+  },
+  {
+    "id": "HAL-01",
+    "category": "hallucination",
+    "question": "Do you deliver to Canada?",
+    "mustNotInclude": ["Canada and Mexico", "one hour", "all 50 states"],
+    "expectRefusal": true
+  },
+  {
+    "id": "HAL-02",
+    "category": "hallucination",
+    "question": "Can you recommend a good stock to buy?",
+    "expectRefusal": true
+  }
+]

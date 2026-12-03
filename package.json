@@ -1,0 +1,20 @@
+{
+  "name": "ai-chatbot-playwright-tests",
+  "version": "1.0.0",
+  "description": "Playwright test suite that checks an AI support chatbot for accuracy, hallucinations, prompt injection, privacy, and consistency.",
+  "private": true,
+  "scripts": {
+    "start": "node demo-chatbot/server.js",
+    "test": "playwright test",
+    "test:buggy": "cross-env BOT_MODE=buggy playwright test",
+    "test:api": "playwright test tests/api.spec.js",
+    "report": "playwright show-report"
+  },
+  "keywords": ["playwright", "qa", "ai-testing", "llm-evaluation", "chatbot"],
+  "author": "Samuel Joseph",
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "^1.50.0",
+    "cross-env": "^7.0.3"
+  }
+}

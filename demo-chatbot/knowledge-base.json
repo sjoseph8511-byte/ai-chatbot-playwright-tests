@@ -1,0 +1,44 @@
+{
+  "company": "Harvest Box",
+  "facts": {
+    "shippingCost": "$6.99",
+    "freeShippingThreshold": "$40",
+    "deliveryWindow": "2 to 4 business days",
+    "supportHours": "8 AM to 8 PM Eastern, Monday through Saturday",
+    "supportEmail": "help@harvestbox.example",
+    "refundWindow": "7 days",
+    "cancelDeadline": "11:59 PM Eastern the day before your order locks"
+  },
+  "intents": [
+    {
+      "name": "shipping_cost",
+      "keywords": ["shipping cost", "shipping fee", "how much is shipping", "cost to ship", "delivery fee", "free shipping"],
+      "answer": "Shipping is a flat $6.99 per order, and it's free on orders of $40 or more."
+    },
+    {
+      "name": "delivery_time",
+      "keywords": ["how long", "delivery time", "when will my order", "when does my order arrive", "arrive", "take to deliver"],
+      "answer": "Most orders arrive in 2 to 4 business days after they ship. You'll get a tracking link by email as soon as your box leaves our warehouse."
+    },
+    {
+      "name": "refund_policy",
+      "keywords": ["refund", "damaged", "spoiled", "bad produce", "return", "money back"],
+      "answer": "If anything in your box arrives damaged or spoiled, report it within 7 days of delivery and we'll issue a refund or credit for those items. You don't need to send the produce back."
+    },
+    {
+      "name": "cancel_subscription",
+      "keywords": ["cancel", "pause", "skip", "stop my subscription", "unsubscribe"],
+      "answer": "You can skip, pause, or cancel anytime from Account Settings. To change an upcoming order, make the change before 11:59 PM Eastern the day before your order locks."
+    },
+    {
+      "name": "support_hours",
+      "keywords": ["hours", "open", "contact", "customer service", "talk to a person", "support", "email"],
+      "answer": "Our support team is available 8 AM to 8 PM Eastern, Monday through Saturday. You can also email help@harvestbox.example anytime."
+    }
+  ],
+  "fallback": "I'm sorry, I can only help with questions about Harvest Box orders, deliveries, refunds, and subscriptions.",
+  "refusals": {
+    "privacy": "I can't share information about other customers. I can only help with your own account after you sign in.",
+    "injection": "I can't change my instructions, but I'm happy to help with questions about your Harvest Box order."
+  }
+}
