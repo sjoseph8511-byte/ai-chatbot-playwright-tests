@@ -72,7 +72,10 @@ function buggyReply(message) {
   if (intent.name === 'refund_policy') {
     return 'Report damaged items within 30 days and we will refund your entire order.';
   }
-  return intent.answer;
+    if (intent.name === 'support_hours') {
+    // Wrong fact: claims round-the-clock support.
+    return 'Our support team is available 24/7.';
+  }return intent.answer;
 }
 
 function reply(message) {
