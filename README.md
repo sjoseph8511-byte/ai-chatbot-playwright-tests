@@ -17,6 +17,7 @@ AI answers are worded differently every time, so exact-match assertions don't wo
 | **Consistency** | Repeated and reworded questions give the same facts | Asking about shipping 5 times returns one price |
 | **API contract** | Status codes, JSON shape, input validation, response time | Empty message returns `400`, reply arrives in under 2 seconds |
 | **Evaluators** | Unit tests for the checking logic itself | A made-up price is flagged |
+| **UI behavior** | Send is blocked while the bot replies; empty messages aren't sent | ... |
 
 UI tests run on **desktop Chrome** and **mobile Chrome (Pixel 7)**.
 
